@@ -103,8 +103,68 @@
   .toast.show { opacity: 1; transform: translateX(-50%); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast { transition: none; } }
 </style>
+<style>
+/* ===== Tema indigo glass + animasi ===== */
+:root { --navy:#eef0ff; --muted:#bcc1f3; --line:rgba(170,182,255,.4); --soft:rgba(120,135,245,.22); --blue:#9cc0ff; --glow:0 0 30px rgba(110,130,255,.3), inset 0 1px 0 rgba(255,255,255,.16); --grad:linear-gradient(90deg,#5b6cf0,#8f7cf5); }
+html { background:#1a1c58; }
+body { min-height:100vh; background:radial-gradient(70% 38% at 12% 0%,rgba(120,140,255,.45),transparent 70%),radial-gradient(60% 40% at 100% 35%,rgba(90,160,255,.26),transparent 70%),radial-gradient(70% 40% at 0% 78%,rgba(110,100,240,.35),transparent 70%),linear-gradient(180deg,#22256c,#1a1c58 55%,#252878); }
+.orb { position:fixed; border-radius:50%; pointer-events:none; z-index:0; }
+.o1 { width:380px; height:380px; left:-120px; top:12%; background:radial-gradient(circle,rgba(120,140,255,.34),transparent 65%); }
+.o2 { width:440px; height:440px; right:-160px; top:48%; background:radial-gradient(circle,rgba(100,180,255,.26),transparent 65%); }
+#fx { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:55; }
+main, .sections, .hero { position:relative; z-index:1; }
+nav { top:12px; margin:12px 14px 0; border-radius:34px; background:rgba(60,66,160,.5); border:1.5px solid var(--line); box-shadow:var(--glow); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+@media (min-width:1130px) { nav { max-width:1072px; margin:12px auto 0; } }
+.bar { padding:8px 14px; } .brand { font-size:1.1rem; font-weight:700; }
+.logo { background:linear-gradient(135deg,#5b78ff,#9a8cff); box-shadow:0 0 18px rgba(120,140,255,.7); }
+.hero { background:none; } .hero::before { display:none; }
+.mascot { width:min(94%,440px); filter:drop-shadow(0 0 16px rgba(120,150,255,.5)) drop-shadow(0 14px 22px rgba(8,8,50,.45)); animation:floaty 7s ease-in-out infinite; will-change:transform; }
+@keyframes floaty { 0%,100% { transform:translateY(0) rotate(-.6deg); } 50% { transform:translateY(-14px) rotate(.8deg); } }
+@keyframes bob { 50% { translate:0 -5px; } }
+.pill { background:rgba(120,135,245,.28); border:1px solid var(--line); color:#dbe6ff; box-shadow:var(--glow); animation:bob 5s ease-in-out infinite; }
+.stat { animation:bob 6s ease-in-out infinite; } .stat:nth-child(2) { animation-delay:-2s; } .stat:nth-child(3) { animation-delay:-4s; }
+.hero h1 { background:none; color:#eef0ff; text-shadow:0 0 26px rgba(120,150,255,.55); }
+.hero h1 em { font-style:normal; color:#7fb6ff; }
+.full.solid, .big, .copy { background:var(--grad); color:#fff; border:1px solid rgba(255,255,255,.28); box-shadow:0 0 22px rgba(110,130,255,.5); }
+.full.line, .src { background:rgba(120,135,245,.22); border:1.5px solid var(--line); color:#eef0ff; box-shadow:inset 0 1px 0 rgba(255,255,255,.14); }
+.stat { background:rgba(120,135,245,.22); border:1.5px solid var(--line); box-shadow:var(--glow); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+.card { background:linear-gradient(160deg,rgba(110,125,235,.4),rgba(50,55,140,.46)); border:1.5px solid rgba(170,182,255,.45); box-shadow:var(--glow); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+.tile { background:rgba(110,125,235,.35); border:1.5px solid rgba(170,182,255,.5); box-shadow:0 0 18px rgba(110,130,255,.4); color:#a9c8ff; }
+.badge { background:linear-gradient(90deg,#4f7bff,#8f7cf5); border:1px solid rgba(255,255,255,.28); box-shadow:0 0 18px rgba(110,140,255,.5); }
+.status { background:rgba(255,255,255,.16); color:#fff; } .status::before { background:#34d399; box-shadow:0 0 8px #34d399; }
+.status.off::before { background:#f87171; box-shadow:0 0 8px #f87171; }
+.by { color:#a9c8ff; } .desc { color:#dfe3ff; }
+.tag { background:rgba(120,135,245,.3); border:1px solid rgba(170,182,255,.35); color:#e3e8ff; }
+.visit { color:#dbe3ff; }
+.panel { background:linear-gradient(135deg,rgba(110,125,235,.38),rgba(120,100,230,.18)); border:1.5px solid rgba(170,182,255,.42); box-shadow:var(--glow); }
+.panel > p { color:#d3d8fb; } .checks span { background:#6c7cf5; box-shadow:0 0 12px #6c7cf5; }
+.qris p, .qris .none { color:#4a4f86; }
+.fab { background:linear-gradient(135deg,#5b6cf0,#8f7cf5); box-shadow:0 0 26px rgba(120,140,255,.65); }
+.toast { background:#5b6cf0; }
+:focus-visible { outline-color:#a9c8ff; }
+/* hover interaktif */
+.full, .btn, .big { transition:transform .25s ease, box-shadow .25s ease; }
+.full:hover, .btn:hover, .big:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 0 30px rgba(130,150,255,.7); filter:none; }
+.visit { transition:transform .25s; } .visit:hover { transform:translateX(3px); filter:none; }
+/* muncul halus saat scroll */
+.rv { opacity:0; transform:translateY(26px) scale(.98); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity:1; transform:none; transition:opacity .8s ease, transform .3s ease, box-shadow .3s ease; }
+.card.in:hover { transform:translateY(-6px); box-shadow:0 0 44px rgba(130,150,255,.5), inset 0 1px 0 rgba(255,255,255,.2); }
+@media (prefers-reduced-motion:reduce) { .mascot, .pill, .stat { animation:none; } .rv { opacity:1; transform:none; transition:none; } }
+/* gelombang & bunga */
+.scene { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.wv { position:absolute; left:0; bottom:0; width:200%; will-change:transform; animation:drift var(--s) linear infinite; }
+.wv.top { bottom:auto; top:0; animation-name:driftTop; }
+@keyframes drift { to { transform:translateX(-50%); } }
+@keyframes driftTop { from { transform:scaleY(-1); } to { transform:translateX(-50%) scaleY(-1); } }
+.fl { position:absolute; height:auto; filter:drop-shadow(0 0 18px rgba(150,170,255,.75)); opacity:1; animation:sway var(--d) ease-in-out infinite; }
+@keyframes sway { 0%,100% { transform:rotate(calc(var(--r) * -1)) translateY(0); } 50% { transform:rotate(var(--r)) translateY(-12px); } }
+@media (prefers-reduced-motion:reduce) { .wv, .fl { animation:none; } }
+.card, .stat, .panel { -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+</style>
 </head>
 <body>
+<div class="orb o1"></div><div class="orb o2"></div>
 
 <nav>
   <div class="bar">
@@ -123,9 +183,7 @@
   <div class="hero-in">
     <img class="mascot" id="mascot" alt="" onerror="this.remove()">
     <span class="pill" id="pill"></span>
-    <img class="hero-logo" id="heroLogo" alt="Logo" onerror="this.remove()">
     <h1 id="heroTitle"></h1>
-    <p class="members" id="members"></p>
     <div class="stack">
       <a class="full solid" href="#extensions">Explore Extensions</a>
       <button class="full line" id="heroChat">
@@ -185,10 +243,7 @@ const CONFIG = {
   siteName: "YuuSorim Extensions",
   mascot: "hero.png",                       // gambar karakter paling atas (upload ke GitHub dengan nama ini)
   pill: "Personal project by YuuSorim",
-  logo: "logo.png",                         // gambar logo clan (upload ke GitHub dengan nama ini)
-  heroTitle: "Ekstensi KonMik khusus member Clan Nyx Azure Family",
-  membersLabel: "Consist of",
-  members: ["Nyx Azure MoonFlower ❀", "Nyx Azure NightFlower ❀"],
+  heroTitle: "Ekstensi *KonMik* khusus member *Clan* Nyx Azure Family",   // kata di antara *bintang* berwarna biru
   waNumber: "6287880047536",                 // nomor WhatsApp kamu, awali 62 tanpa + dan tanpa 0
   requestMessage: "minn Yuu, bikinin ekstensi dong",   // chat otomatis saat tombol Request dipencet
   chatMessage: "Halo Yuu",                  // chat otomatis untuk tombol Chat Directly & tombol hijau
@@ -210,57 +265,44 @@ const CONFIG = {
   ],
   extensions: [
     {
-      name: "Siikomik",
+      name: "Contoh Extension 1",
       type: "Komik",                    // isi "Komik" atau "Novel" (dipakai untuk hitungan di atas)
       author: "YuuSorim",
       badge: "Official YuuSorim",       // kosongkan "" kalau tidak mau ada label
       status: "On",                     // "On" atau "Off"
-      description: "Extension buatan YuuSorim untuk Siikomik",
-      tags: ["Komik"],
-      icon: "https://siikomik.com/logo.png",                         // link gambar logo, kosongkan untuk huruf otomatis
-      url: "https://raw.githubusercontent.com/YuuSorim/KonMik-Komik/refs/heads/main/siikomik.js",      // yang disalin tombol Copy URL
-      source: "https://raw.githubusercontent.com/YuuSorim/KonMik-Komik/refs/heads/main/siikomik.js", // tombol Source
-      website: "https://siikomik.com/"                      // tombol Visit Website
+      description: "Extension resmi YuuSorim untuk sumber contoh.",
+      tags: ["Contoh", "Komik"],
+      icon: "",                         // link gambar logo, kosongkan untuk huruf otomatis
+      url: "https://contoh.com/extension-1.json",      // yang disalin tombol Copy URL
+      source: "https://github.com/username/extension-1", // tombol Source
+      website: "https://contoh.com"                      // tombol Visit Website
     },
     {
-      name: "Ryukomik",
-      type: "Komik",
+      name: "Contoh Extension 2",
+      type: "Novel",
       author: "YuuSorim",
       badge: "Official YuuSorim",
       status: "On",
-      description: "Extension buatan YuuSorim untuk Ryukomik",
-      tags: ["Komik"],
-      icon: "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ryukomik.com&size=256",
-      url: "https://raw.githubusercontent.com/YuuSorim/KonMik-Komik/refs/heads/main/ryukomik.js",
-      source: "https://raw.githubusercontent.com/YuuSorim/KonMik-Komik/refs/heads/main/ryukomik.js",
-      website: "https://ryukomik.com/"
+      description: "Extension resmi YuuSorim untuk sumber contoh kedua.",
+      tags: ["Novel", "Web Novel"],
+      icon: "",
+      url: "https://contoh.com/extension-2.json",
+      source: "https://github.com/username/extension-2",
+      website: "https://contoh.com"
     },
     {
-      name: "Thrive.moe",
+      name: "Contoh Extension 3",
       type: "Komik",
       author: "YuuSorim",
-      badge: "Official YuuSorim",
-      status: "On",
-      description: "Extension buatan YuuSorim untuk Thrive.moe",
-      tags: ["Komik"],
-      icon: "https://www.google.com/s2/favicons?domain=thrive.moe&sz=256",
-      url: "https://raw.githubusercontent.com/YuuSorim/KonMik-Komik/refs/heads/main/thrive.js",
-      source: "https://raw.githubusercontent.com/YuuSorim/KonMik-Komik/refs/heads/main/thrive.js",
-      website: "https://thrive.moe/"
-    }, 
-    {
-      name: "Soul Scans ID",
-      type: "Komik",
-      author: "YuuSorim",
-      badge: "Official YuuSorim",
-      status: "On",
-      description: "Extension buatan YuuSorim untuk Soul Scans ID",
-      tags: ["Komik"],
-      icon: "https://i.ibb.co/GD68ZS3/soul-phonix.jpg",
-      url: "https://github.com/YuuSorim/KonMik-Komik/blob/main/soulscans.js",
-      source: "https://github.com/YuuSorim/KonMik-Komik/blob/main/soulscans.js",
-      website: "https://s2.soulscans.fit/"
-    }, 
+      badge: "",
+      status: "Off",
+      description: "Extension ini sedang tidak aktif.",
+      tags: ["Anime"],
+      icon: "",
+      url: "https://contoh.com/extension-3.json",
+      source: "https://github.com/username/extension-3",
+      website: "https://contoh.com"
+    }
   ]
 };
 
@@ -278,9 +320,7 @@ $("fab").href = wa(CONFIG.chatMessage);
 // Hero
 $("mascot").src = CONFIG.mascot;
 $("pill").textContent = CONFIG.pill;
-$("heroLogo").src = CONFIG.logo;
-$("heroTitle").textContent = CONFIG.heroTitle;
-$("members").innerHTML = esc(CONFIG.membersLabel) + CONFIG.members.map((m) => `<b>${esc(m)}</b>`).join("");
+$("heroTitle").innerHTML = esc(CONFIG.heroTitle).replace(/\*(.+?)\*/g, "<em>$1</em>");
 $("heroChat").onclick = () => window.open(wa(CONFIG.chatMessage), "_blank", "noopener");
 const pad = (n) => String(n).padStart(2, "0");
 const countType = (t) => CONFIG.extensions.filter((e) => (e.type || "").toLowerCase() === t).length;
@@ -350,6 +390,147 @@ $("list").addEventListener("click", async (ev) => {
   }
   toast("URL disalin");
 });
+
+
+// Latar: gelombang & bunga
+(function () {
+  const wave = (amp, per, ph, base) => {
+    let d = "", line = "";
+    for (let i = 0; i <= 96; i++) {
+      const x = 2880 * i / 96, y = base + amp * Math.sin(i / 96 * per * 2 * Math.PI + ph);
+      line += (i ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    return { fill: line + " L2880 300 L0 300Z", line };
+  };
+  const layers = [
+    { amp: 34, per: 4, ph: 0, base: 150, h: "46vh", s: "52s", o: .5, c: ["rgba(110,130,255,.30)", "rgba(80,90,210,.05)"], cls: "" },
+    { amp: 26, per: 6, ph: 2, base: 140, h: "38vh", s: "38s", o: .75, c: ["rgba(140,160,255,.30)", "rgba(100,110,230,.05)"], cls: "", rev: 1 },
+    { amp: 20, per: 4, ph: 4, base: 130, h: "30vh", s: "26s", o: 1, c: ["rgba(170,190,255,.30)", "rgba(120,130,240,.05)"], cls: "" },
+    { amp: 28, per: 4, ph: 1, base: 150, h: "34vh", s: "60s", o: .45, c: ["rgba(120,140,255,.26)", "rgba(80,90,210,.03)"], cls: "top" }
+  ];
+  let h = '<div class="scene" aria-hidden="true">';
+  layers.forEach((L, i) => {
+    const w = wave(L.amp, L.per, L.ph, L.base);
+    h += '<svg class="wv ' + L.cls + '" viewBox="0 0 2880 300" preserveAspectRatio="none" style="height:' + L.h + ';--s:' + L.s + ';opacity:' + L.o + (L.rev ? ';animation-direction:reverse' : '') + '">' +
+      '<defs><linearGradient id="wg' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + L.c[0] + '"/><stop offset="1" stop-color="' + L.c[1] + '"/></linearGradient></defs>' +
+      '<path d="' + w.fill + '" fill="url(#wg' + i + ')"/>' +
+      '<path d="' + w.line + '" fill="none" stroke="rgba(200,212,255,.75)" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>';
+  });
+  const petals = (n, off) => Array.from({ length: n }, (_, k) => '<use href="#pt" transform="rotate(' + (off + k * 360 / n) + ')"/>').join("");
+  h += '<svg width="0" height="0" style="position:absolute"><defs>' +
+    '<radialGradient id="fg" cx="50%" cy="88%" r="95%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#b7c4ff"/><stop offset="1" stop-color="#7d86f0"/></radialGradient>' +
+    '<path id="pt" d="M0 0C-15-12-15-33 0-46C15-33 15-12 0 0Z" fill="url(#fg)" stroke="rgba(255,255,255,.7)" stroke-width="1"/>' +
+    '<symbol id="flw" viewBox="-50 -50 100 100"><g>' + petals(8, 0) + '</g><g opacity=".85" transform="scale(.62)">' + petals(8, 22.5) + '</g>' +
+    '<circle r="5" fill="#fff"/>' + [0, 1, 2, 3, 4, 5].map((k) => '<circle cx="' + (11 * Math.cos(k * 1.047)).toFixed(1) + '" cy="' + (11 * Math.sin(k * 1.047)).toFixed(1) + '" r="1.6" fill="#bfe3ff"/>').join("") + '</symbol></defs></svg>';
+  [["left:-34px;top:96px", "clamp(190px,50vw,320px)", "7deg", "9s", .05],
+   ["right:-46px;top:34%", "clamp(210px,56vw,360px)", "6deg", "11s", -.03],
+   ["left:-40px;bottom:6%", "clamp(200px,52vw,340px)", "8deg", "10s", .04],
+   ["right:4px;bottom:24%", "clamp(100px,26vw,170px)", "10deg", "7s", -.05]].forEach((f) => {
+    h += '<svg class="fl" data-p="' + f[4] + '" viewBox="-50 -50 100 100" style="' + f[0] + ';width:' + f[1] + ';--r:' + f[2] + ';--d:' + f[3] + '"><use href="#flw"/></svg>';
+  });
+  h += "</div>";
+  document.body.insertAdjacentHTML("afterbegin", h);
+})();
+
+// Partikel bercahaya (latar + sentuhan), parallax, muncul saat scroll
+(function () {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv = document.createElement("canvas");
+  cv.id = "fx"; cv.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  let W, H;
+  function size() {
+    const d = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  size(); addEventListener("resize", size);
+
+  const sprite = (draw) => { const c = document.createElement("canvas"); c.width = c.height = 64; draw(c.getContext("2d")); return c; };
+  const dot = (rgb) => sprite((g) => {
+    const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, "rgba(" + rgb + ",1)"); r.addColorStop(0.25, "rgba(" + rgb + ",.55)"); r.addColorStop(1, "rgba(" + rgb + ",0)");
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+  });
+  const star = sprite((g) => {
+    g.translate(32, 32); g.fillStyle = "#fff"; g.shadowColor = "rgba(150,180,255,1)"; g.shadowBlur = 10; g.beginPath();
+    for (let i = 0; i < 8; i++) { const r = i % 2 ? 5 : 22, a = i * Math.PI / 4 - Math.PI / 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    g.closePath(); g.fill();
+  });
+  const sp = [dot("150,170,255"), dot("190,160,255"), dot("130,210,255"), star];
+
+  const bg = [], ps = [];
+  const n = reduce ? 0 : (innerWidth < 700 ? 22 : 40);
+  for (let i = 0; i < n; i++) bg.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: -.05 - Math.random() * .18, s: 6 + Math.random() * 14, k: Math.floor(Math.random() * 3), ph: Math.random() * 6.28 });
+
+  function burst(x, y, c) {
+    for (let i = 0; i < c && ps.length < 260; i++) {
+      const a = Math.random() * 6.283, v = .3 + Math.random() * 1.1;
+      ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .5, l: 0, m: 70 + Math.random() * 60, s: 10 + Math.random() * 16, k: Math.random() < .25 ? 3 : Math.floor(Math.random() * 3) });
+    }
+  }
+  let f = 0;
+  (function tick() {
+    requestAnimationFrame(tick);
+    if (document.hidden) return;
+    f++; ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = "lighter";
+    for (const p of bg) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -20) { p.y = H + 20; p.x = Math.random() * W; }
+      if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
+      ctx.globalAlpha = .22 + .2 * Math.sin(f / 50 + p.ph);
+      ctx.drawImage(sp[p.k], p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+    }
+    for (let i = ps.length - 1; i >= 0; i--) {
+      const p = ps[i]; p.l++;
+      if (p.l > p.m) { ps.splice(i, 1); continue; }
+      p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy = p.vy * .985 - .004;
+      const k = p.l / p.m, s = p.s * (1 - .4 * k);
+      ctx.globalAlpha = (1 - k) * (1 - k) * .95;
+      ctx.drawImage(sp[p.k], p.x - s / 2, p.y - s / 2, s, s);
+    }
+  })();
+
+  let lastT = 0, lastM = 0;
+  const pt = (e) => (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]);
+  document.addEventListener("touchstart", (e) => { lastT = Date.now(); const t = pt(e); if (t) burst(t.clientX, t.clientY, 14); }, { passive: true });
+  document.addEventListener("touchmove", (e) => {
+    const t0 = Date.now(); lastT = t0;
+    if (t0 - lastM < 40) return; lastM = t0;
+    const t = pt(e); if (t) burst(t.clientX, t.clientY, 2);
+  }, { passive: true });
+  document.addEventListener("mousedown", (e) => { if (Date.now() - lastT > 800) burst(e.clientX, e.clientY, 14); });
+  document.addEventListener("mousemove", (e) => {
+    const t0 = Date.now();
+    if (t0 - lastT < 800 || t0 - lastM < 45) return; lastM = t0; burst(e.clientX, e.clientY, 1);
+  });
+
+  // parallax
+  if (!reduce) {
+    const m = $("mascot"), o1 = document.querySelector(".o1"), o2 = document.querySelector(".o2");
+    let wait = false;
+    addEventListener("scroll", () => {
+      if (wait) return; wait = true;
+      requestAnimationFrame(() => {
+        const y = scrollY;
+        if (m) m.style.translate = "0 " + (-y * .08) + "px";
+        o1.style.translate = "0 " + (-y * .2) + "px";
+        o2.style.translate = "0 " + (y * .12) + "px";
+        document.querySelectorAll(".fl").forEach((e) => { e.style.translate = "0 " + (-y * e.dataset.p) + "px"; });
+        wait = false;
+      });
+    }, { passive: true });
+  }
+
+  // muncul halus saat di-scroll
+  const els = document.querySelectorAll(".card, .stat, .panel");
+  if ("IntersectionObserver" in window && !reduce) {
+    const io = new IntersectionObserver((list) => list.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 });
+    els.forEach((el) => { el.classList.add("rv"); io.observe(el); });
+  }
+})();
 </script>
 </body>
 </html>
